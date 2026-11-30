@@ -1,6 +1,6 @@
 package edu.cwi.data;
 
-import java.math.BigDecimal;
+import java.text.DecimalFormat;
 
 public class Account {
     private int account;
@@ -38,7 +38,7 @@ public class Account {
     public void setAccountId(int account) {
         this.account = account;
     }
-    public int getUserId() {
+    public int getUserId(int accountId) {
         return userId;
     }
     public void setUserId(int userId) {
@@ -56,6 +56,11 @@ public class Account {
     public void setAccountType(AccountType accountType) {
         this.accountType = accountType;
     }
+
+     public String toMoneyFormat() {
+            DecimalFormat df = new DecimalFormat("#,##0.00");
+            return df.format(balance);
+        }
 
     
 }

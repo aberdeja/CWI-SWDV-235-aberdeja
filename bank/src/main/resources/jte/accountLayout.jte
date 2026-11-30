@@ -1,5 +1,6 @@
-@import edu.cwi.UserAccount
+@import java.util.List
 @import gg.jte.Content
+@import edu.cwi.data.*
 
 @param String title
 @param Content account
@@ -28,7 +29,7 @@
         <a href="#profile">Profile</a>
         <a href="#settings">Settings</a>
         <a href="#billing">Billing</a>
-        <a href="#logout">Log Out</a>
+        <a href="/">Log Out</a>
     </div>
 
     <div class="main-content">

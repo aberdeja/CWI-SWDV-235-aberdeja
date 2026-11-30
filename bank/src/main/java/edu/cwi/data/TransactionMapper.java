@@ -6,7 +6,7 @@ public interface TransactionMapper {
     @Select("SELECT transaction_id as id, account_id, transaction_type, amount, timestamp FROM transactions")
     List<Transaction> getAllTransactions();
 
-    @Select("SELECT transaction_id as id, account_id, transaction_type, amount, timestamp FROM transactions WHERE account_id = #{accountId}")
+    @Select("SELECT transaction_id as id, account_id, transaction_type, amount FROM transactions WHERE account_id = #{accountId}")
     List<Transaction> getAccountTransactions(int accountId);
 
     @Select("SELECT transaction_id as id, account_id, transaction_type, amount, description, created_at FROM transactions WHERE transaction_id = #{id}")
@@ -18,4 +18,6 @@ public interface TransactionMapper {
 
     @Delete("DELETE FROM transactions WHERE account_id = #{id}")
     int delete(int id);
+
+    List<Transaction> getTransactionsByUserId(int userId);
 }

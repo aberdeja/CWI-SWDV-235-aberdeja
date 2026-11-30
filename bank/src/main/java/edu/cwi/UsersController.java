@@ -1,6 +1,6 @@
 package edu.cwi;
 
-import java.math.BigDecimal;
+import java.util.List;
 import java.util.Map;
 
 import org.apache.ibatis.session.SqlSession;
@@ -22,10 +22,27 @@ public class UsersController implements CrudHandler {
         }
     }
 
+    void getUserAccounts(Context ctx, String resourceId) {
+        try (SqlSession session = MyBatisConfig.getSqlSessionFactory().openSession()) {
+            AccountMapper accountMapper = session.getMapper(AccountMapper.class);
+            List<Account> accounts = accountMapper.getUserAccounts(Integer.parseInt(resourceId));
+            ctx.json(accounts);
+        }
+    }
+
+    void getAccountTransactions(Context ctx, String resourceId) {
+        try (SqlSession session = MyBatisConfig.getSqlSessionFactory().openSession()) {
+            TransactionMapper transactionMapper = session.getMapper(TransactionMapper.class);
+            List<Transaction> transactions = transactionMapper.getTransactionsByUserId(Integer.parseInt(resourceId));
+            ctx.json(transactions);
+        }
+    }
+
     @Override
     public void getOne(Context ctx, String resourceId) {
         try (SqlSession session = MyBatisConfig.getSqlSessionFactory().openSession()) {
             UserMapper mapper = session.getMapper(UserMapper.class);
+            User user = mapper.getById(Integer.parseInt(resourceId));
             ctx.json(mapper.getById(Integer.parseInt(resourceId)));
         }
     }
@@ -64,6 +81,19 @@ public class UsersController implements CrudHandler {
 
             return null;
         }
+    }
+
+    public User getUser(int userId) { 
+        try (SqlSession session = MyBatisConfig.getSqlSessionFactory().openSession()) {
+            UserMapper userMap = session.getMapper(UserMapper.class);
+            AccountMapper accountMap = session.getMapper(AccountMapper.class);
+            User user = userMap.getById(userId);
+            List<Account> accounts = accountMap.getUserAccounts(userId);
+            user.setAccounts(accounts);
+
+            return user;
+        }
+        
     }
 
     @Override

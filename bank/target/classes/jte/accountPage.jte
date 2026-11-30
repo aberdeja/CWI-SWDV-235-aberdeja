@@ -1,13 +1,17 @@
-<%-- Java imports --%>
-@import java.util.Map
+@import java.util.List
 @import edu.cwi.UserAccount
+@import edu.cwi.data.*
+
 
 <%-- Parameters --%>
 @param String title
-@param UserAccount account
+@param Account account
+@param List<Transaction> transactions
+
 
 @template.jte.accountLayout(
     title = title,
-    account = @`@template.jte.userAccount(account.name(), account.getFormattedBalance())`,
-    detail = @`@template.jte.transactionsList(account.transactions())`
+    account = @`@template.jte.userAccount(name = Integer.toString(account.getId()), balance = account.toMoneyFormat())`,
+    detail = @`@template.jte.transactionsList(transactions = transactions)
+`
 )
