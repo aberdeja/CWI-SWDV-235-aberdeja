@@ -1,9 +1,11 @@
 package edu.cwi.data;
 
+
+import java.text.DecimalFormat;
 import java.util.Date;
 
 public class Transaction {
-    private int id;
+    private int Id;
     private int accountId;
     private double amount;
     private TransactionType transactionType;
@@ -15,8 +17,8 @@ public class Transaction {
         this.description = description;
     }
 
-    public Transaction(int id, int accountId, double amount, TransactionType transactionType, Date createdAt) {
-        this.id = id;
+    public Transaction(int Id, int accountId, double amount, TransactionType transactionType, Date createdAt) {
+        this.Id = Id;
         this.accountId = accountId;
         this.amount = amount;
         this.transactionType = transactionType;
@@ -28,12 +30,12 @@ public class Transaction {
         this.setCreatedAt(new Date());
     }
 
-    public int getid() {
-        return id;
+    public int getId() {
+        return Id;
     }
 
-    public void setid(int id) {
-        this.id = id;
+    public void setId(int Id) {
+        this.Id = Id;
     }
 
     public int getAccountId() {
@@ -75,4 +77,10 @@ public class Transaction {
     public void setDescription(String description) {
         this.description = description;
     }
+
+
+    public String toMoneyFormat() {
+            DecimalFormat df = new DecimalFormat("#,##0.00");
+            return df.format(this.amount);
+        }
 }

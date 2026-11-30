@@ -1,5 +1,7 @@
 package edu.cwi.data;
 
+import java.util.List;
+
 public class User {
 
     private String username;
@@ -9,8 +11,24 @@ public class User {
     private String firstName;
     private String lastName;
     private String role;
+    private List<Account> accounts;
 
     
+    public List<Account> getAccounts() {
+        return accounts;
+    }
+
+
+    public void setAccounts(List<Account> accounts) {
+        this.accounts = accounts;
+    }
+
+
+    public User(List<Account> accounts) {
+        this.accounts = accounts;
+    }
+
+
     public User(String username, String password, String email, int id, String firstName, String lastName,
             String role) {
         this.username = username;
@@ -95,5 +113,10 @@ public class User {
 
     public User() {
     }
+
+    public String getName() {
+        return firstName + " " + lastName;
+    }
+
     
 }

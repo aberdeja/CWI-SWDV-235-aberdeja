@@ -1,15 +1,19 @@
 <%-- Java imports --%>
-@import java.util.Map 
+@import java.util.List
+@import edu.cwi.data.*
 
 <%-- Parameters --%>
-@param Map<String, String> transactions
+@param List<Transaction> transactions
 
 <h1>Transactions</h1>
 <ul>
 	<%-- Loop through the transactions map --%>
-	@for(var entry : transactions.entrySet())
-		<li>${entry.getKey()}: ${entry.getValue()}</li>
-	@else
-		<li>You have no transactions to display.</li>
-	@endfor
+	<tbody>
+        @for(var transaction : transactions)
+            <tr>
+                <th scope="row">${transaction.getId()}</th>
+                <td>${transaction.toMoneyFormat()}</td>
+            </tr>
+            @endfor
+        </tbody>
 </ul>

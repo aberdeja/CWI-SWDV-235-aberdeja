@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Accounts</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://jsdelivr.net" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      
+      <!-- User Header -->
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <span class="text-muted small text-uppercase fw-semibold">Welcome back,</span>
+          <h2 class="mb-0 fw-bold">Alex Morgan</h2>
+        </div>
+        <span class="badge bg-primary rounded-pill px-3 py-2">3 Active Accounts</span>
+      </div>
+
+      <!-- Accounts List Card -->
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-white py-3">
+          <h5 class="card-title mb-0 fw-semibold">Your Accounts</h5>
+        </div>
+        
+        <div class="list-group list-group-flush">
+          
+          <!-- Account Item 1 -->
+          <div class="list-group-item list-group-item-action p-3 d-flex justify-content-between align-items-center">
+            <div>
+              <h6 class="mb-1 fw-bold">Everyday Checking</h6>
+              <small class="text-muted">Account •••• 4821</small>
+            </div>
+            <div class="text-end d-flex align-items-center gap-3">
+              <div>
+                <span class="fw-bold fs-5 text-dark">$4,250.75</span>
+                <small class="d-block text-muted">Available</small>
+              </div>
+              <a href="/accounts/4821" class="btn btn-outline-primary btn-sm">Details</a>
+            </div>
+          </div>
+
+          <!-- Account Item 2 -->
+          <div class="list-group-item list-group-item-action p-3 d-flex justify-content-between align-items-center">
+            <div>
+              <h6 class="mb-1 fw-bold">High-Yield Savings</h6>
+              <small class="text-muted">Account •••• 9012</small>
+            </div>
+            <div class="text-end d-flex align-items-center gap-3">
+              <div>
+                <span class="fw-bold fs-5 text-success">$18,920.00</span>
+                <small class="d-block text-muted">Available</small>
+              </div>
+              <a href="/accounts/9012" class="btn btn-outline-primary btn-sm">Details</a>
+            </div>
+          </div>
+
+          <!-- Account Item 3 -->
+          <div class="list-group-item list-group-item-action p-3 d-flex justify-content-between align-items-center">
+            <div>
+              <h6 class="mb-1 fw-bold">Rewards Credit Card</h6>
+              <small class="text-muted">Account •••• 3319</small>
+            </div>
+            <div class="text-end d-flex align-items-center gap-3">
+              <div>
+                <span class="fw-bold fs-5 text-danger">-$640.20</span>
+                <small class="d-block text-muted">Current Balance</small>
+              </div>
+              <a href="/accounts/3319" class="btn btn-outline-primary btn-sm">Details</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
